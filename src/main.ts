@@ -22,7 +22,7 @@ import {
   zusammenfuehren,
 } from './atemschutz';
 import { TeileSammler, dateiInhalt, dateiLesen, linkFuer, lesen, qrInhalte, type Teil } from './codec';
-import { ETB_ADRESSE, anEtbUebergeben } from './etb';
+import { ETB_ADRESSE, ETB_FENSTER, EtbBruecke, anEtbUebergeben } from './etb';
 import { empfangen, scannerAdresse, scannerKennungAusAdresse, verbinden, type Empfaenger, type Sender } from './fernscanner';
 import { dateiName, datumText, pdfErzeugen } from './pdf';
 import { PDF_DATEN_ATEMSCHUTZ, datenAuslesen } from './pdfdaten';
@@ -246,9 +246,8 @@ function render(): void {
   $('aktionen-abschluss').hidden = fest;
   $('herkunft').hidden = !u.eingelesen;
 
-  const etb = $<HTMLButtonElement>('btn-etb');
-  etb.disabled = !fest;
-  etb.title = fest ? '' : 'Erst nach dem Abschließen möglich';
+  $<HTMLButtonElement>('btn-etb').disabled = !fest;
+  etbTitel();
   void pruefungAnzeigen(++renderLauf);
   statusAktualisieren();
   teilenVorbereiten();
@@ -947,23 +946,51 @@ btnQrPdf.addEventListener('click', () =>
 );
 
 const btnEtb = $<HTMLButtonElement>('btn-etb');
-btnEtb.addEventListener('click', () => {
-  if (!abgeschlossen(aktiv)) {
-    fehler(new Error('Bitte die Überwachung zuerst abschließen.'));
-    return;
-  }
-  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up
-  const w = window.open(ETB_ADRESSE + '#atemschutz-empfang', '_blank');
+function etbTitel(): void {
+  const n = bruecke.tabs.length;
+  btnEtb.title = !abgeschlossen(aktiv)
+    ? 'Erst nach dem Abschließen möglich'
+    : n
+      ? `Einsatztagebuch ist bereits geöffnet${bruecke.tabs[0]?.einsatz ? ` („${bruecke.tabs[0].einsatz}“)` : ''} – die Überwachung geht in diesen Tab.`
+      : 'Öffnet das Einsatztagebuch in einem neuen Tab.';
+}
+const bruecke = new EtbBruecke(etbTitel);
+
+function etbNeuerTab(u: Ueberwachung): void {
+  // Fenster direkt im Klick öffnen, sonst blockiert der Browser das Pop-up.
+  // Der feste Fenstername sorgt dafür, dass ein von hier geöffneter ETB-Tab wiederverwendet wird.
+  const w = window.open(ETB_ADRESSE + '#atemschutz-empfang', ETB_FENSTER);
   if (!w) {
     fehler(new Error('Das Einsatztagebuch konnte nicht geöffnet werden (Pop-up blockiert?). Alternativ die PDF speichern und im ETB über „⛑ Atemschutz übernehmen“ einlesen.'));
     return;
   }
-  const u = aktiv;
   const pdf = pdfErzeugen(u).then((r) => ({ name: dateiName(u, '.pdf'), bytes: r.bytes }));
   void mitKnopf(btnEtb, async () => {
     melden('Einsatztagebuch wird geöffnet …');
     const r = await anEtbUebergeben(w, pdf);
     melden((r.ok ? '✓ ' : '⚠ ') + r.text, 8000);
+  });
+}
+
+btnEtb.addEventListener('click', () => {
+  if (!abgeschlossen(aktiv)) {
+    fehler(new Error('Bitte die Überwachung zuerst abschließen.'));
+    return;
+  }
+  const u = aktiv;
+  if (!bruecke.vorhanden) {
+    etbNeuerTab(u);
+    return;
+  }
+  // Einsatztagebuch ist bereits in einem Tab geöffnet → dorthin
+  void mitKnopf(btnEtb, async () => {
+    melden('Überwachung wird an das geöffnete Einsatztagebuch übergeben …');
+    const r = await bruecke.senden((await pdfErzeugen(u)).bytes);
+    if (r) {
+      melden((r.ok ? '✓ ' : '⚠ ') + r.text + (r.ok ? ' Das Einsatztagebuch ist bereits in einem Tab geöffnet – bitte dorthin wechseln.' : ''), 10000);
+      return;
+    }
+    melden('Das Einsatztagebuch ist nicht mehr geöffnet. Bitte noch einmal „→ An ETB übergeben“ tippen – es öffnet sich dann neu.', 8000);
   });
 });
 

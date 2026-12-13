@@ -25,8 +25,9 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
   `tz-atemschutz.json` und lässt sich wieder einlesen.
 - **Weitergabe**: PDF teilen (Teilen-Menü), Link, QR-Code (mehrteilig bei großen Bögen), QR-Codes als PDF,
   Handy als QR-Scanner für den PC – auch für laufende Überwachungen (Weiterführen auf anderem Gerät).
-- **Übergabe an das Einsatztagebuch** (`tz-app-einsatztagebuch`): „→ An ETB übergeben“ öffnet das ETB und bereitet dort einen
-  Eintrag mit der PDF als Anlage vor; auf anderen Geräten die PDF im ETB über „⛑ Atemschutz übernehmen“ einlesen.
+- **Übergabe an das Einsatztagebuch** (`tz-app-einsatztagebuch`): „→ An ETB übergeben“ bereitet im ETB einen Eintrag mit der
+  PDF als Anlage vor – in einem bereits geöffneten ETB-Tab (über `bruecke.html` des ETB und BroadcastChannel), sonst in einem
+  neuen Tab; auf anderen Geräten die PDF im ETB über „⛑ Atemschutz übernehmen“ einlesen.
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Überwachungen als Datei.
 
 ## Aufbau
@@ -46,7 +47,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/pdf.ts` | PDF nach Vorlage (A4 quer) mit pdf-lib |
 | `src/pdfdaten.ts` | Daten in der PDF einbetten/auslesen (gleichlautend in Meldung und ETB) |
 | `src/codec.ts` | Link/QR-Kodierung, Datei |
-| `src/etb.ts` | Übergabe an das Einsatztagebuch (postMessage) |
+| `src/etb.ts` | Übergabe an das Einsatztagebuch (postMessage, Brücke zu offenen ETB-Tabs) |
 | `src/fernscanner.ts` | Handy als QR-Scanner für den PC (PeerJS/WebRTC) |
 | `src/qr.ts`, `src/qrleser.ts` | QR-Code erzeugen und lesen |
 | `src/unterschrift.ts`, `src/thema.ts`, `src/zeit.ts` | Zeichenfeld (Unterschrift, Skizze), hell/dunkel, Zeitformate |

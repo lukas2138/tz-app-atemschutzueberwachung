@@ -26,3 +26,5 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
     Änderungen in allen drei Repos nachziehen. Das ETB liest das Format in `src/atemschutz.ts`.
   - Direkte Übergabe per `postMessage` (`src/etb.ts`): ETB mit `#atemschutz-empfang` öffnen → `tz-etb-bereit` →
     `tz-atemschutz` { name, pdf } → `tz-etb-ergebnis`.
+  - Bereits geöffnete ETB-Tabs: unsichtbares iframe `bruecke.html` des ETB (`EtbBruecke`), Nachricht `tz-atemschutz` { pdf };
+    die Brücke erreicht die Tabs über BroadcastChannel `tz-etb-meldung`.
