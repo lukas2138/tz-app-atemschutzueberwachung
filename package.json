@@ -1,0 +1,27 @@
+{
+  "name": "tz-app-atemschutzueberwachung",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Atemschutzüberwachung nach THW-DV 7 (Formblatt Anlage 5) – Trupps überwachen mit Laufzeit und Erinnerung, PDF mit Daten, Link und QR-Code, Übergabe ans Einsatztagebuch. Daten bleiben lokal im Browser.",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vitest run && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "pdf-lib": "^1.17.1",
+    "peerjs": "^1.5.5",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atemschutzüberwachung – TZ-App</title>
+  <meta name="description" content="Atemschutzüberwachung nach THW-DV 7 (Formblatt Anlage 5) – Trupps mit Laufzeit und Erinnerung überwachen, PDF, Link und QR-Code, Übergabe ans Einsatztagebuch. Daten bleiben lokal im Browser.">
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="kopf">
+    <button class="nur-mobil knopf-flach" id="btn-liste" aria-label="Liste anzeigen">☰</button>
+    <a class="knopf-start" id="btn-apps" href="https://lukas2138.github.io/tz-app-startseite/" title="Zur Übersicht aller TZ-Apps">←&nbsp;<span class="nur-breit">Alle </span>Apps</a>
+    <a class="knopf-start" id="btn-anleitung" href="anleitung.html" title="Anleitung: Nutzung und Möglichkeiten der App"><span class="nur-breit">Anleitung</span><span class="nur-schmal">?</span></a>
+    <h1>Atemschutzüberwachung</h1>
+    <span class="kopf-hinweis">Daten bleiben lokal auf diesem Gerät</span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf primaer" id="btn-neu"><span class="nur-breit">+ Neue Überwachung</span><span class="nur-schmal">+ Neu</span></button>
+  </header>
+
+  <div class="raster">
+    <aside class="liste" id="liste">
+      <h2>Überwachungen</h2>
+      <ul id="ueberwachungen"></ul>
+      <div class="liste-aktionen">
+        <h3>Weitergabe empfangen</h3>
+        <button class="knopf" id="btn-qr-lesen">▦ QR-Code einlesen</button>
+        <label class="knopf">⤒ Überwachung einlesen (PDF/Datei)<input type="file" id="datei-import" accept="application/pdf,.pdf,application/json,.json,text/plain,.txt" hidden></label>
+        <h3>Sicherung</h3>
+        <button class="knopf" id="btn-alle-sichern">⤓ Alle als Datei sichern</button>
+        <p class="hinweis">Eingelesene Überwachungen erscheinen hier in der Liste und können – solange sie nicht abgeschlossen sind – weitergeführt werden.</p>
+      </div>
+    </aside>
+
+    <main class="editor" id="editor">
+      <div class="alarm" id="alarm" role="alert" hidden></div>
+
+      <section class="karte">
+        <div class="abschnitt-kopf">
+          <h2>Formblatt Atemschutzüberwachung <small class="hinweis-klein">Anlage 5 zur THW-DV 7</small></h2>
+          <div class="status">
+            <span class="marke grau" id="stand">Laufend</span>
+            <span class="marke" id="pruef" hidden></span>
+            <span class="marke grau" id="herkunft" hidden>Eingelesen</span>
+          </div>
+        </div>
+        <div class="feldreihe">
+          <label class="feld feld-datum">Datum
+            <input type="date" id="f-datum">
+          </label>
+          <label class="feld feld-breit">Einsatzstelle
+            <input id="f-einsatzstelle" autocomplete="off" placeholder="z. B. Reeperbahn 142, Hamburg">
+          </label>
+          <label class="feld feld-breit">Verantwortlich
+            <input id="f-verantwortlich" autocomplete="name" placeholder="Atemschutzüberwachung, z. B. GrFü B">
+          </label>
+        </div>
+        <details class="zusatz" id="kopf-zusatz">
+          <summary>Zusatzangaben: Lage und Skizze <small>(optional)</small></summary>
+          <div class="feldreihe">
+            <label class="feld feld-breit">Lage
+              <textarea id="f-lage" rows="3" placeholder="kurze Lagebeschreibung"></textarea>
+            </label>
+          </div>
+          <div class="skizze-reihe">
+            <div class="skizze-vorschau" id="skizze-vorschau" hidden></div>
+            <div class="aktionen">
+              <button class="knopf" id="btn-skizze-zeichnen">✎ Skizze zeichnen</button>
+              <label class="knopf" id="lbl-skizze-bild">🖼 Bild als Skizze<input type="file" id="f-skizze" accept="image/*" hidden></label>
+              <button class="knopf gefahr" id="btn-skizze-weg" hidden>Skizze entfernen</button>
+            </div>
+          </div>
+          <p class="hinweis">Lage und Skizze stehen in der PDF auf einem Beiblatt.</p>
+        </details>
+        <div class="sig-anzeige" id="sig-anzeige" hidden></div>
+      </section>
+
+      <div id="trupps" class="trupps"></div>
+
+      <section class="karte aktionen" id="aktionen-trupps">
+        <button class="knopf" id="btn-trupp-neu">+ Trupp</button>
+        <button class="knopf" id="btn-st-neu">+ Sicherheitstrupp</button>
+        <span class="hinweis">Beliebig viele Trupps; die PDF druckt je 3 Trupps pro Seite.</span>
+      </section>
+
+      <section class="karte aktionen" id="aktionen-abschluss">
+        <button class="knopf primaer" id="btn-abschliessen">✔ Überwachung abschließen</button>
+        <span class="hinweis">Erst wenn alle Trupps zurück sind. Danach ist der Bogen festgeschrieben und kann nicht mehr geändert werden.</span>
+      </section>
+
+      <section class="karte aktionen">
+        <button class="knopf primaer" id="btn-pdf">⤓ PDF</button>
+        <button class="knopf" id="btn-drucken">⎙ Drucken</button>
+        <button class="knopf" id="btn-pdf-teilen" hidden>↗ PDF teilen …</button>
+        <button class="knopf" id="btn-teilen">▦ Link &amp; QR-Code</button>
+        <button class="knopf" id="btn-etb">→ An ETB übergeben</button>
+        <span class="trenner"></span>
+        <button class="knopf gefahr" id="btn-loeschen">Vom Gerät löschen</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="dlg-messen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2 id="ms-titel">Druck erfassen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="ms-trupp" id="ms-trupp"></p>
+    <p class="hinweis" id="ms-hinweis"></p>
+    <label class="feld">Druck (bar)
+      <input id="ms-druck" class="druck-gross" inputmode="numeric" autocomplete="off" pattern="[0-9]*">
+    </label>
+    <p class="hinweis">Uhrzeit: <strong id="ms-zeit"></strong> (Zeitpunkt des Tippens)</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="ms-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="ms-ok">Eintragen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-skizze" class="dialog">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Skizze zeichnen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Mit Finger, Stift oder Maus zeichnen. Eine vorhandene Skizze wird ersetzt.</p>
+    <div class="unterschrift skizze-feld"><canvas id="sk-canvas"></canvas><button type="button" class="knopf-flach" id="sk-leeren">Leeren</button></div>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="sk-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="sk-ok">Übernehmen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-abschluss" class="dialog dialog-mittel">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Überwachung abschließen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Der Bogen wird festgeschrieben (Prüfsumme). Nicht belegte Trupps entfallen. Danach lässt sich nichts mehr ändern.</p>
+    <fieldset class="person">
+      <legend>Unterschrift Verantwortliche/r (freiwillig)</legend>
+      <div class="unterschrift"><canvas id="ab-sig"></canvas><span class="sig-linie">Unterschrift</span><button type="button" class="knopf-flach" id="ab-sig-leeren">Leeren</button></div>
+    </fieldset>
+    <p class="hinweis">Ohne Unterschrift bleibt das Feld frei.</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="ab-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="ab-ok">Abschließen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-teilen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Link &amp; QR-Code</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Wer den Link öffnet oder die QR-Codes einliest, bekommt die Überwachung auf sein Gerät – z. B. um eine laufende Überwachung dort weiterzuführen. Die Daten stehen hinter dem „#“ und werden nicht an einen Server übertragen.</p>
+    <p class="hinweis" id="teilen-umfang"></p>
+    <div class="qr" id="qr"></div>
+    <div class="blaettern" id="qr-blaettern">
+      <button class="knopf" id="qr-zurueck" aria-label="vorheriger Code">‹</button>
+      <span id="qr-stand"></span>
+      <button class="knopf" id="qr-weiter" aria-label="nächster Code">›</button>
+    </div>
+    <textarea id="link" rows="3" readonly></textarea>
+    <div class="aktionen">
+      <button class="knopf primaer" id="btn-link-kopieren">Link kopieren</button>
+      <button class="knopf" id="btn-link-teilen" hidden>Link teilen …</button>
+      <button class="knopf" id="btn-qr-png">QR-Code als PNG</button>
+      <button class="knopf" id="btn-qr-pdf">QR-Codes als PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-loeschen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Vom Gerät löschen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p>Die Überwachung „<strong id="loeschen-name"></strong>“ wird von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.</p>
+    <p class="hinweis">Vorher als PDF sichern. Weitergegebene Fassungen auf anderen Geräten bleiben erhalten.</p>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="loeschen-sichern">⤓ PDF sichern</button>
+      <button class="knopf" id="loeschen-abbrechen">Abbrechen</button>
+      <button class="knopf gefahr-voll" id="loeschen-ok">Löschen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-qr-lesen" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>QR-Code einlesen</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">QR-Codes nacheinander vor die Kamera halten – bei mehreren Codes alle Teile. Oder ein Foto bzw. einen Screenshot wählen.</p>
+    <div class="kamera" id="qrl-kamera" hidden>
+      <video id="qrl-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="qrl-status" id="qrl-status"></p>
+    <div class="start-sicherung">
+      <button class="knopf" id="qrl-kamera-btn">📷 Kamera starten</button>
+      <label class="knopf">🖼 Foto/Bild wählen<input type="file" id="qrl-datei" accept="image/*" multiple hidden></label>
+      <button class="knopf" id="qrl-handy-btn" title="Ein Smartphone als Kamera verwenden – z. B. für einen PC ohne Kamera">📱 Handy als Scanner</button>
+    </div>
+    <div class="handy-koppeln" id="qrl-handy" hidden>
+      <p class="hinweis">Diesen Code mit der Kamera des Smartphones scannen. Die App öffnet sich dort als Scanner; jeder damit gelesene QR-Code kommt hier an. PC und Handy brauchen Internet für den Verbindungsaufbau.</p>
+      <div class="qr qr-klein" id="qrl-handy-qr"></div>
+      <p class="qrl-status" id="qrl-handy-status"></p>
+      <button class="knopf" id="qrl-handy-ende">Verbindung beenden</button>
+    </div>
+    <ul class="qrl-liste" id="qrl-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="qrl-abbrechen">Abbrechen</button>
+      <button class="knopf primaer" id="qrl-uebernehmen" disabled>Übernehmen</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-fernscanner" class="dialog dialog-schmal">
+    <div class="dialog-kopf">
+      <h2>Scanner für PC</h2>
+    </div>
+    <p class="qrl-status" id="fs-status">Verbinde mit dem PC …</p>
+    <div class="kamera" id="fs-kamera" hidden>
+      <video id="fs-video" playsinline muted></video>
+      <div class="kamera-rahmen"></div>
+    </div>
+    <p class="hinweis">QR-Codes einer Atemschutzüberwachung (vom Bildschirm oder ausgedruckt) vor die Kamera halten – sie werden an den PC übertragen und dort eingelesen.</p>
+    <ul class="qrl-liste" id="fs-liste"></ul>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="fs-kamera-btn" hidden>📷 Kamera starten</button>
+      <button class="knopf primaer" id="fs-ende">Beenden</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="meldung" role="status" aria-live="polite"></div>
+
+  <footer class="fuss">
+    Layout nach Vorlage „Formblatt Atemschutzüberwachung“ (Anlage 5 zur THW-DV 7) ·
+    <a href="https://github.com/lukas2138/tz-app-atemschutzueberwachung" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="anleitung.html">Anleitung</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anleitung – Atemschutzüberwachung</title>
+  <meta name="theme-color" content="#003399">
+  <script>try{var t=localStorage.getItem('tz-thema');if(t==='hell'||t==='dunkel')document.documentElement.dataset.thema=t}catch(e){}</script>
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/thema.ts"></script>
+</head>
+<body class="anleitung-druck">
+  <!--
+    PFLEGEHINWEIS: Diese Anleitung beschreibt den aktuellen Stand der App.
+    Bei JEDER Änderung an Funktionen, Bedienung, Knöpfen, Texten, PDF-Ausgabe oder Weitergabe
+    ist diese Datei im selben Commit mit anzupassen (siehe CLAUDE.md).
+  -->
+  <header class="kopf">
+    <a class="knopf-start" href="./">←&nbsp;Zur App</a>
+    <a class="knopf-start nur-breit" href="https://lukas2138.github.io/tz-app-startseite/">Alle Apps</a>
+    <h1>Anleitung</h1>
+    <span style="margin-left:auto"></span>
+    <button class="knopf-start" id="btn-thema" type="button"><span class="thema-symbol" data-thema-symbol></span><span class="nur-breit">&nbsp;Darstellung: <span data-thema-text>Automatisch</span></span></button>
+    <button class="knopf-start" onclick="window.print()">⎙<span class="nur-breit">&nbsp;Drucken</span></button>
+  </header>
+
+  <main class="textseite anleitung">
+    <section class="karte">
+      <h2>Inhalt</h2>
+      <ol class="inhalt">
+        <li><a href="#ueberblick">Überblick</a></li>
+        <li><a href="#kopf">Kopf: Datum, Einsatzstelle, Verantwortlich</a></li>
+        <li><a href="#trupps">Trupps anlegen</a></li>
+        <li><a href="#ueberwachen">Überwachen: Druck und Uhrzeit</a></li>
+        <li><a href="#erinnerung">Laufzeit und Erinnerung</a></li>
+        <li><a href="#zusatz">Zusatzangaben: Lage, Skizze, Auftrag, Gefahrstoffe, Geräteart</a></li>
+        <li><a href="#abschluss">Abschließen und Prüfsumme</a></li>
+        <li><a href="#pdf">PDF, Drucken und als Datei weiterschicken</a></li>
+        <li><a href="#weitergabe">Link und QR-Code</a></li>
+        <li><a href="#etb">Übergabe an das Einsatztagebuch</a></li>
+        <li><a href="#liste">Mehrere Überwachungen, Sicherung, Löschen</a></li>
+        <li><a href="#darstellung">Darstellung hell/dunkel</a></li>
+        <li><a href="#wichtig">Wichtig zu wissen</a></li>
+      </ol>
+    </section>
+
+    <section class="karte" id="ueberblick">
+      <h2>1. Überblick</h2>
+      <p>Mit der App wird das <strong>Formblatt Atemschutzüberwachung</strong> (Anlage 5 zur THW-DV 7) geführt. Der Aufbau
+        entspricht der Vorlage: oben <em>Datum</em>, <em>Einsatzstelle</em> und <em>Verantwortlich</em>, darunter je Trupp
+        <em>Funkrufname</em>, Truppführerin/Truppführer und Helferinnen/Helfer mit <em>PA-Nr.</em>, die Überwachung
+        <em>Start</em>, <em>Anschließen</em>, <em>1/3 Einsatz</em>, <em>2/3 Einsatz</em> und <em>Ende</em> mit Druck und
+        Uhrzeit sowie die Info-Zeile mit <em>Bemerkung</em>, <em>Einsatzziel</em> und <em>Rückzug</em>.</p>
+      <ul>
+        <li>Alle Daten bleiben <strong>lokal auf dem Gerät</strong> im Browser – kein Login, kein Server.</li>
+        <li>Die App funktioniert nach dem ersten Aufruf auch <strong>ohne Internet</strong> und lässt sich über das Browser-Menü
+          („Zum Startbildschirm hinzufügen“ bzw. „App installieren“) wie eine App installieren.</li>
+        <li>Ab „Anschließen“ läuft je Trupp eine <strong>Uhr</strong>; die App <strong>erinnert</strong>, wenn 1/3, 2/3 und Ende
+          fällig sind.</li>
+        <li>Die Überwachung lässt sich als <strong>PDF</strong> weiterschicken, per <strong>Link</strong> oder
+          <strong>QR-Code</strong> an ein anderes Gerät geben und <strong>an ein Einsatztagebuch übergeben</strong>
+          (App „Einsatztagebuch“).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="kopf">
+      <h2>2. Kopf: Datum, Einsatzstelle, Verantwortlich</h2>
+      <ul>
+        <li><strong>„+ Neue Überwachung“</strong> (auf dem Handy „+ Neu“) legt einen neuen Bogen an – wie die Vorlage mit
+          <em>1. Trupp</em>, <em>2. Trupp</em> und <em>Sicherheitstrupp</em>. Das Datum ist heute; der zuletzt eingetragene
+          Name bei <em>Verantwortlich</em> wird vorgeschlagen.</li>
+        <li><em>Einsatzstelle</em> und <em>Verantwortlich</em> (wer die Atemschutzüberwachung führt) eintragen. Beide werden
+          zum Abschließen gebraucht.</li>
+        <li>Eingaben werden sofort gespeichert. Bis zum Abschließen kann alles geändert werden.</li>
+        <li>In der PDF steht das Datum als <code>TTMMMJJ</code> (z. B. <code>13DEZ26</code>), Uhrzeiten als <code>hhmm</code>
+          (z. B. <code>1415</code>), Zeitpunkte wie der Abschluss als <code>TThhmmMMMJJ</code> (z. B. <code>131450DEZ26</code>).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="trupps">
+      <h2>3. Trupps anlegen</h2>
+      <ul>
+        <li>Jeder Trupp hat einen farbigen Streifen: <strong>blau</strong> = Trupp, <strong>gelb</strong> = Sicherheitstrupp –
+          wie in der Vorlage. Die Bezeichnung (<em>1. Trupp</em>, <em>2. Trupp</em> …, <em>Sicherheitstrupp</em>,
+          <em>2. Sicherheitstrupp</em> …) ergibt sich aus der Reihenfolge.</li>
+        <li><em>Funkrufname</em>, dann je Zeile <em>Name</em>, <em>OV</em> und <em>PA-Nr.</em> – erste Zeile
+          Truppführerin/Truppführer, darunter bis zu drei Helferinnen/Helfer.</li>
+        <li><strong>„+ Trupp“</strong> und <strong>„+ Sicherheitstrupp“</strong> fügen weitere hinzu – beliebig viele.
+          Neue Trupps kommen vor die Sicherheitstrupps.</li>
+        <li>Mit <strong>▲</strong> und <strong>▼</strong> im Kopf eines Trupps wird die Reihenfolge geändert, mit
+          <strong>✕</strong> wird er entfernt (bei Angaben nach Rückfrage).</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="ueberwachen">
+      <h2>4. Überwachen: Druck und Uhrzeit</h2>
+      <p>Je Trupp gibt es fünf Felder wie in der Vorlage, mit den Minuten aus dem Spaltenkopf:</p>
+      <table class="vergleich">
+        <thead><tr><th>Feld</th><th>Minuten</th><th>wann</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Start</strong></td><td>0</td><td>Druck vor dem Einsatz</td></tr>
+          <tr><td><strong>Anschließen</strong></td><td>0</td><td>Lungenautomat angeschlossen – ab hier läuft die Uhr</td></tr>
+          <tr><td><strong>1/3 Einsatz</strong></td><td>10</td><td>10 Minuten nach Anschließen</td></tr>
+          <tr><td><strong>2/3 Einsatz</strong></td><td>20</td><td>20 Minuten nach Anschließen</td></tr>
+          <tr><td><strong>Ende</strong></td><td>30</td><td>Ende des Einsatzes bzw. 30 Minuten nach Anschließen</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>„Jetzt“</strong> unter einem Feld öffnet ein Fenster: Druck in bar eintragen (bei mehreren Geräten den
+          niedrigsten) und <strong>„Eintragen“</strong> tippen (oder Enter). Als Uhrzeit gilt der Moment, in dem „Jetzt“
+          getippt wurde. Steht im Feld schon ein Druck, wird er vorgeschlagen.</li>
+        <li>Erfasste Felder werden farbig hinterlegt; „Jetzt“ verschwindet dann.</li>
+        <li>Druck und Uhrzeit lassen sich auch <strong>direkt in die Felder</strong> schreiben bzw. korrigieren (z. B. beim
+          Nachtragen von Papier). Der Druck muss eine Zahl von 0 bis 400 sein. Uhrzeiten über Mitternacht werden dem
+          richtigen Tag zugeordnet.</li>
+        <li>1/3, 2/3 und Ende gehen erst, wenn „Anschließen“ erfasst ist.</li>
+        <li><strong>Einsatzziel</strong> und <strong>Rückzug</strong>: „Jetzt“ trägt die Uhrzeit ein (sichtbar, solange der Trupp
+          im Einsatz ist). Ein dabei angegebener Druck wird in der <em>Bemerkung</em> vermerkt, z. B.
+          „Einsatzziel 230 bar, Rückzug 140 bar“. Ohne Druck bleibt die Bemerkung unverändert.</li>
+        <li><em>Bemerkung</em> ist frei, z. B. „Leine 1, rechte Hand, Haustür“.</li>
+        <li>Im Kopf des Trupps steht der Stand: <em>Bereit</em>, <em>Startdruck erfasst</em>, <em>Im Einsatz</em>,
+          <em>Einsatz beendet</em>.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="erinnerung">
+      <h2>5. Laufzeit und Erinnerung</h2>
+      <ul>
+        <li>Ab „Anschließen“ zeigt der Trupp die <strong>Laufzeit</strong> (⏱ m:ss) und den nächsten Prüfzeitpunkt, z. B.
+          „1/3 Einsatz in 3:12“. Unter dem Feld steht die Uhrzeit, zu der es fällig wird. Mit „Ende“ bleibt die Uhr stehen.</li>
+        <li>Ist ein Zeitpunkt erreicht und noch nicht erfasst, wird der Trupp <strong>rot umrandet</strong>, das Feld zeigt
+          „fällig!“, oben erscheint eine <strong>rote Leiste</strong> („… fällig seit m:ss – Druck abfragen“; antippen springt
+          zum Trupp). Einmalig je Zeitpunkt gibt es einen <strong>Ton</strong> (drei Pieptöne) und auf Handys eine
+          <strong>Vibration</strong>; im Browser-Tab steht ein ⚠ vor dem Titel.</li>
+        <li>Der Ton funktioniert erst, nachdem einmal irgendwo in der App getippt wurde (Vorgabe der Browser), und nur bei
+          eingeschaltetem Ton des Geräts.</li>
+        <li>Solange ein Trupp im Einsatz ist, bleibt der <strong>Bildschirm an</strong> (wenn der Browser das unterstützt).</li>
+        <li>Überwacht wird die <strong>geöffnete</strong> Überwachung, solange die App im Vordergrund läuft. Ist das Handy
+          gesperrt oder die App im Hintergrund, kommen Ton und Vibration erst beim Zurückkehren – die App ersetzt nicht die
+          eigene Uhr der Atemschutzüberwachung.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="zusatz">
+      <h2>6. Zusatzangaben: Lage, Skizze, Auftrag, Gefahrstoffe, Geräteart</h2>
+      <p>Alle Zusatzangaben sind freiwillig und stehen hinter aufklappbaren Zeilen.</p>
+      <h3>Einmal je Bogen: „Zusatzangaben: Lage und Skizze“</h3>
+      <ul>
+        <li><em>Lage</em>: kurze Lagebeschreibung.</li>
+        <li><strong>„✎ Skizze zeichnen“</strong>: mit Finger, Stift oder Maus zeichnen, <strong>„Leeren“</strong> fängt neu an,
+          <strong>„Übernehmen“</strong> speichert. Eine vorhandene Skizze wird ersetzt.</li>
+        <li><strong>„🖼 Bild als Skizze“</strong>: ein Foto oder Bild (z. B. Grundriss) wählen; es wird auf höchstens 1600 Pixel
+          Kantenlänge verkleinert.</li>
+        <li><strong>„Skizze entfernen“</strong> löscht die Skizze (nach Rückfrage).</li>
+        <li>Lage und Skizze stehen in der PDF auf einem <strong>Beiblatt</strong> „Lage und Skizze“; auf dem Formblatt steht
+          „Lage/Skizze: siehe Beiblatt“.</li>
+      </ul>
+      <h3>Je Trupp: „Zusatzangaben: Auftrag, Gefahrstoffe, Geräteart“</h3>
+      <ul>
+        <li><em>Auftrag</em>, <em>Gefahrstoffe</em> und <em>Geräteart</em> (z. B. „PA, Flasche 6,8 l / 300 bar“).</li>
+        <li>In der PDF stehen sie in einer eigenen Spalte <em>Zusatzangaben (optional)</em> rechts neben dem jeweiligen Trupp.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="abschluss">
+      <h2>7. Abschließen und Prüfsumme</h2>
+      <ul>
+        <li><strong>„✔ Überwachung abschließen“</strong>, wenn alle Trupps zurück sind. Nicht möglich, solange
+          <em>Einsatzstelle</em> oder <em>Verantwortlich</em> fehlen oder ein Trupp angeschlossen ist, aber kein Ende hat – die
+          App sagt, was fehlt.</li>
+        <li>Im Fenster kann die/der Verantwortliche <strong>freiwillig unterschreiben</strong> („Leeren“ fängt neu an), dann
+          <strong>„Abschließen“</strong>. Ohne Unterschrift bleibt das Feld frei.</li>
+        <li>Danach ist der Bogen <strong>festgeschrieben</strong>: nichts lässt sich mehr ändern. Trupps ohne jede Angabe
+          entfallen.</li>
+        <li>Über den ganzen Bogen wird eine <strong>Prüfsumme (SHA-256)</strong> gebildet. Oben steht
+          <strong>„✓ Prüfsumme in Ordnung“</strong>; wurden gespeicherte oder weitergegebene Daten verändert, erscheint
+          <strong>„⚠ Inhalt verändert“</strong> (bzw. „Unterschrift verändert“, „Skizze verändert“).</li>
+        <li>Oben steht der Stand: <em>Laufend</em>, <em>Laufend – n im Einsatz</em> oder <em>Abgeschlossen TThhmmMMMJJ</em>.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="pdf">
+      <h2>8. PDF, Drucken und als Datei weiterschicken</h2>
+      <ul>
+        <li><strong>„⤓ PDF“</strong> speichert die Überwachung als PDF im Format <strong>DIN A4 quer</strong>, aufgebaut wie das
+          Formblatt – <strong>drei Trupps je Seite</strong>, bei mehr Trupps weitere Seiten. <strong>„⎙ Drucken“</strong> öffnet
+          dieselbe PDF zum Drucken.</li>
+        <li><strong>„↗ PDF teilen …“</strong> (auf Handys und Tablets) öffnet das Teilen-Menü des Geräts – z. B. Messenger,
+          E-Mail, AirDrop oder Nearby Share. Lehnt der Browser das ab, wird die PDF gespeichert.</li>
+        <li><strong>Die PDF enthält die Überwachung zusätzlich als Daten</strong> (eingebettete Datei
+          <code>tz-atemschutz.json</code>). Sie lässt sich deshalb in dieser App wieder einlesen und im Einsatztagebuch als
+          Eintrag übernehmen. Für jeden anderen ist sie ein normaler Ausdruck.</li>
+        <li>Nach dem Abschließen werden <strong>freie Trupp-Plätze</strong> auf der letzten Seite grau ausgefüllt, mit einer
+          Z-Linie entwertet und als „nicht belegt“ gekennzeichnet. Unten stehen Abschlusszeit und Anfang der Prüfsumme.</li>
+        <li>Eine <strong>laufende</strong> Überwachung kann jederzeit als PDF ausgegeben werden; sie ist unten als
+          „LAUFEND – nicht abgeschlossen (Stand …)“ gekennzeichnet. Ein leerer Bogen ergibt einen <strong>leeren
+          Vordruck</strong> zum Ausfüllen von Hand.</li>
+        <li>Dateiname: <code>Atemschutzueberwachung_13DEZ26_Einsatzstelle.pdf</code>.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="weitergabe">
+      <h2>9. Link und QR-Code</h2>
+      <table class="vergleich">
+        <thead><tr><th>Weg</th><th>enthält</th><th>geeignet für</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PDF</strong><br><small>„⤓ PDF“, „↗ PDF teilen …“</small></td>
+            <td>alles, mit Unterschrift und Skizze; zugleich Ausdruck</td>
+            <td><strong>Hauptweg</strong>: Messenger, E-Mail, AirDrop, USB-Stick; Übernahme ins ETB</td></tr>
+          <tr><td><strong>Link</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>alles mit Unterschrift, <strong>ohne Skizze</strong></td>
+            <td>schnell per Messenger oder E-Mail</td></tr>
+          <tr><td><strong>QR-Code</strong><br><small>„▦ Link &amp; QR-Code“</small></td>
+            <td>alles <strong>ohne Unterschrift und Skizze</strong></td>
+            <td>Gerät zu Gerät ohne Netz, oder ausgedruckt („QR-Codes als PDF“)</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Link und QR-Code gibt es auch für eine <strong>laufende</strong> Überwachung – z. B. um sie bei einem Wechsel der
+          Atemschutzüberwachung auf einem anderen Gerät <strong>weiterzuführen</strong>. Weitergegeben wird der Stand im Moment
+          des Öffnens; spätere Eingaben erneut weitergeben.</li>
+        <li>Im Dialog „Link &amp; QR-Code“: <strong>„Link kopieren“</strong>, <strong>„Link teilen …“</strong> (Teilen-Menü des
+          Handys), <strong>„QR-Code als PNG“</strong> (Bild des angezeigten Codes) und <strong>„QR-Codes als PDF“</strong>
+          (alle Codes zum Ausdrucken).</li>
+        <li>Große Überwachungen werden auf <strong>mehrere QR-Codes</strong> verteilt („Code 1 von 3“ – mit ‹ › blättern).
+          Alle Codes nacheinander einlesen.</li>
+        <li>Link und QR-Code verweisen auf <code>https://atemschutz.tz-lehrte.de/</code>. Die Daten stehen hinter dem „#“ und
+          werden nicht an einen Server übertragen.</li>
+      </ul>
+      <h3>Empfangen</h3>
+      <ul>
+        <li><strong>Link:</strong> einfach öffnen – die Überwachung wird eingelesen.</li>
+        <li><strong>QR-Code:</strong> in der Liste (☰ auf dem Handy) <strong>„▦ QR-Code einlesen“</strong> →
+          <strong>„Kamera starten“</strong> oder <strong>„Foto/Bild wählen“</strong> (Foto oder Screenshot eines Codes), dann
+          „Übernehmen“.</li>
+        <li><strong>PDF oder Sicherungsdatei:</strong> in der Liste <strong>„⤒ Überwachung einlesen (PDF/Datei)“</strong>.</li>
+        <li><strong>Handy als Scanner (PC ohne Kamera):</strong> Am PC „▦ QR-Code einlesen“ → <strong>„📱 Handy als Scanner“</strong>.
+          Den angezeigten Code mit der Kamera des Smartphones scannen; die App öffnet sich dort als <strong>„Scanner für PC“</strong>.
+          Jeder QR-Code, den das Handy dann liest, wird an den PC übertragen. Mit <strong>„Beenden“</strong> (Handy) bzw.
+          <strong>„Verbindung beenden“</strong> (PC) wird getrennt.
+          <br><small>Für den Verbindungsaufbau brauchen PC und Handy Internet; vermittelt wird über den öffentlichen Dienst PeerJS.
+          Die Inhalte gehen verschlüsselt von Gerät zu Gerät.</small></li>
+      </ul>
+      <h3>Was beim erneuten Einlesen passiert</h3>
+      <ul>
+        <li>Ist die Überwachung noch nicht auf dem Gerät, wird sie angelegt (Vermerk „Eingelesen“).</li>
+        <li>Sind beide Fassungen <strong>laufend</strong>, gilt die zuletzt geänderte.</li>
+        <li>Eine <strong>abgeschlossene</strong> Fassung ersetzt eine laufende; eine laufende überschreibt nie eine abgeschlossene.</li>
+        <li>Weichen zwei abgeschlossene Fassungen voneinander ab, wird die eingelesene als eigene Überwachung abgelegt.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="etb">
+      <h2>10. Übergabe an das Einsatztagebuch</h2>
+      <p>Eine <strong>abgeschlossene</strong> Überwachung kann in ein Einsatztagebuch der App „Einsatztagebuch“ übernommen
+        werden – als neuer Eintrag, mit der PDF als <strong>Anlage</strong>.</p>
+      <h3>Auf demselben Gerät: „→ An ETB übergeben“</h3>
+      <ol>
+        <li><strong>„→ An ETB übergeben“</strong> tippen. Das Einsatztagebuch öffnet sich in einem neuen Fenster bzw. Tab.</li>
+        <li>Im <strong>zuletzt geöffneten Einsatztagebuch</strong> wird ein Eintrag vorbereitet: Zusammenfassung (Einsatzstelle,
+          Verantwortlich, je Trupp Personen sowie Anschließen und Ende mit Druck und Uhrzeit) in „Darstellung der Ereignisse“,
+          die PDF als Anlage.</li>
+        <li>Dort prüfen, bei Bedarf ergänzen und <strong>„Eintragen“</strong> tippen. Erst dann steht die Überwachung im ETB.</li>
+      </ol>
+      <p class="hinweis">Lässt der Browser kein neues Fenster zu (Pop-up-Sperre) oder antwortet das ETB nicht, die PDF speichern
+        und im Einsatztagebuch über „⛑ Atemschutz übernehmen“ einlesen.</p>
+      <h3>Auf einem anderen Gerät</h3>
+      <p>Die PDF weiterschicken (<a href="#pdf">„↗ PDF teilen …“</a>). Im Einsatztagebuch beim neuen Eintrag
+        <strong>„⛑ Atemschutz übernehmen“</strong> tippen und die PDF wählen.</p>
+    </section>
+
+    <section class="karte" id="liste">
+      <h2>11. Mehrere Überwachungen, Sicherung, Löschen</h2>
+      <ul>
+        <li>Links (auf dem Handy über <strong>☰</strong>) stehen alle Überwachungen auf dem Gerät, die zuletzt bearbeitete oben;
+          antippen zum Öffnen. <strong>ASÜ</strong> blau = laufend, orange = Trupp im Einsatz, grau = abgeschlossen.</li>
+        <li><strong>„⤓ Alle als Datei sichern“</strong> speichert alle Überwachungen in einer Datei; einlesen über
+          „⤒ Überwachung einlesen (PDF/Datei)“.</li>
+        <li><strong>„Vom Gerät löschen“</strong> entfernt die geöffnete Überwachung von diesem Gerät (nach Rückfrage; dort kann mit
+          <strong>„PDF sichern“</strong> vorher noch die PDF gespeichert werden). Weitergegebene Fassungen bleiben erhalten.</li>
+        <li><strong>„← Alle Apps“</strong> führt zur Übersicht der TZ-Apps, <strong>„Anleitung“</strong> (auf dem Handy „?“)
+          zu dieser Seite.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="darstellung">
+      <h2>12. Darstellung hell/dunkel</h2>
+      <p>Oben im Kopf schaltet der Knopf <strong>„Darstellung: Automatisch“</strong> (auf dem Handy nur das Symbol) bei jedem
+        Tippen weiter: <strong>Automatisch → Hell → Dunkel</strong> → Automatisch …</p>
+      <ul>
+        <li><strong>Automatisch</strong> (Standard) übernimmt die Systemeinstellung des Geräts bzw. Browsers.</li>
+        <li>Die Wahl bleibt auf dem Gerät gespeichert und gilt auch für Anleitung und Impressum.</li>
+        <li>PDF und Ausdruck bleiben immer schwarz auf weiß.</li>
+      </ul>
+    </section>
+
+    <section class="karte" id="wichtig">
+      <h2>13. Wichtig zu wissen</h2>
+      <ul>
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+          privaten Modus gearbeitet, sind sie weg. Deshalb abgeschlossene Überwachungen als PDF sichern.</li>
+        <li>Uhrzeiten und Erinnerungen kommen von der Uhr des Geräts – sie sollte richtig gehen.</li>
+        <li>Die Erinnerung richtet sich nach den Minuten im Spaltenkopf der Vorlage (10/20/30 nach Anschließen). Rückzugsdruck
+          und Einsatzdauer im Einzelfall beurteilt die Atemschutzüberwachung selbst – die App rechnet sie nicht aus.</li>
+        <li>In der PDF stehen nur Zeichen, die die Standardschrift kennt; z. B. Emojis werden durch „?“ ersetzt.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a href="./">Atemschutzüberwachung</a> ·
+    <a href="https://github.com/lukas2138/tz-app-atemschutzueberwachung" target="_blank" rel="noopener">Quellcode</a> ·
+    <a href="impressum.html">Impressum</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Regeln für Änderungen an tz-app-atemschutzueberwachung
+
+## Anleitung immer mitpflegen (verbindlich)
+
+`anleitung.html` beschreibt die Nutzung und alle Möglichkeiten der App. **Bei jeder Änderung** an Funktionen,
+Bedienung, Knopf- oder Feldbeschriftungen, Formaten, PDF-Ausgabe, Weitergabe/Einlesen, Erinnerung, Übergabe an das
+Einsatztagebuch, Grenzen oder Verhalten **wird `anleitung.html` im selben Commit angepasst**. Die Anleitung darf nie etwas
+beschreiben, das es nicht (mehr) gibt, und muss jede neue Funktion enthalten. Danach `README.md` auf Stimmigkeit prüfen.
+`test/anleitung.test.ts` prüft, dass jeder Knopf der App in der Anleitung vorkommt.
+
+Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests, Build).
+
+## Weitere Arbeitsweise
+
+- Vom Nutzer im Chat genannte Issues als GitHub-Issue im Repo anlegen und mit `Fixes #n` im Commit schließen.
+- Sprache in Oberfläche, Anleitung, Commits und Issues: Deutsch.
+- `npm run build` (Typprüfung + Tests + Build) muss vor dem Push durchlaufen.
+- Link und QR-Code verwenden die feste Adresse `https://atemschutz.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
+- Grundsätze der App: Layout nach Vorlage „Formblatt Atemschutzüberwachung“ (Anlage 5 zur THW-DV 7), PDF DIN A4 quer mit
+  3 Trupps je Seite; optionale Zusatzangaben (Lage, Skizze je Bogen; Auftrag, Gefahrstoffe, Geräteart je Trupp);
+  Erinnerung nach den Minuten im Spaltenkopf (10/20/30 nach Anschließen) – keine eigenen Rechenregeln erfinden;
+  abgeschlossene Überwachungen sind unveränderlich (Prüfsumme); Daten bleiben lokal.
+- Schnittstelle zur App Einsatztagebuch (`tz-app-einsatztagebuch`):
+  - Jede PDF enthält die eingebettete Datei `tz-atemschutz.json` (Format `tz-atemschutz`, siehe `src/codec.ts`).
+    `src/pdfdaten.ts` gibt es gleichlautend in tz-app-meldung, tz-app-atemschutzueberwachung und tz-app-einsatztagebuch –
+    Änderungen in allen drei Repos nachziehen. Das ETB liest das Format in `src/atemschutz.ts`.
+  - Direkte Übergabe per `postMessage` (`src/etb.ts`): ETB mit `#atemschutz-empfang` öffnen → `tz-etb-bereit` →
+    `tz-atemschutz` { name, pdf } → `tz-etb-ergebnis`.
