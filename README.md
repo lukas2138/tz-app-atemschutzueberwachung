@@ -4,7 +4,7 @@ Web-App für das **Formblatt Atemschutzüberwachung (Anlage 5 zur THW-DV 7)** �
 Erinnerung, als PDF weiterschicken und an ein Einsatztagebuch übergeben. Alles läuft im Browser, kein Login, kein Server,
 keine Cloud.
 
-**Aufruf:** https://atemschutz.tz-lehrte.de/ (GitHub Pages)
+**Aufruf:** https://atemschutzueberwachung.tz-lehrte.de/ (GitHub Pages)
 
 ## Funktionen
 
@@ -35,7 +35,7 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
 TypeScript (strict) mit [Vite](https://vite.dev/), Tests mit Vitest. GitHub Actions baut bei jedem Push auf `main`
 und veröffentlicht `dist/` auf GitHub Pages (`.github/workflows/pages.yml`).
 In den Repository-Einstellungen muss unter *Settings → Pages → Source* „GitHub Actions“ gewählt und als
-*Custom domain* `atemschutz.tz-lehrte.de` eingetragen sein (DNS: CNAME `atemschutz` → `lukas2138.github.io`).
+*Custom domain* `atemschutzueberwachung.tz-lehrte.de` eingetragen sein (DNS: CNAME `atemschutzueberwachung` → `lukas2138.github.io`).
 
 | Pfad | Inhalt |
 |---|---|

@@ -65,7 +65,7 @@ function entpacken(str: string): unknown {
  * Feste Adresse der App in Link und QR-Code – unabhängig davon, unter welcher Adresse die App gerade läuft.
  * Eingelesen werden Codes mit jeder Adresse, maßgeblich ist nur der Teil hinter „#“.
  */
-export const APP_ADRESSE = 'https://atemschutz.tz-lehrte.de/';
+export const APP_ADRESSE = 'https://atemschutzueberwachung.tz-lehrte.de/';
 export const basis = (): string => APP_ADRESSE;
 
 /** Link mit der kompletten Überwachung inkl. Unterschrift (ohne Skizze). */

@@ -136,7 +136,7 @@ describe('Weitergabe', () => {
       expect(await pruefen(l.ueberwachung)).toEqual({ ok: true });
     }
     const codes = qrInhalte(u);
-    expect(codes[0]).toMatch(/^https:\/\/atemschutz\.tz-lehrte\.de\/#[aq]=/);
+    expect(codes[0]).toMatch(/^https:\/\/atemschutzueberwachung\.tz-lehrte\.de\/#[aq]=/);
   });
 
   it('setzt mehrteilige QR-Codes wieder zusammen', () => {

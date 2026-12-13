@@ -15,7 +15,7 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
 - Vom Nutzer im Chat genannte Issues als GitHub-Issue im Repo anlegen und mit `Fixes #n` im Commit schließen.
 - Sprache in Oberfläche, Anleitung, Commits und Issues: Deutsch.
 - `npm run build` (Typprüfung + Tests + Build) muss vor dem Push durchlaufen.
-- Link und QR-Code verwenden die feste Adresse `https://atemschutz.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
+- Link und QR-Code verwenden die feste Adresse `https://atemschutzueberwachung.tz-lehrte.de/` (`src/codec.ts`, `APP_ADRESSE`).
 - Grundsätze der App: Layout nach Vorlage „Formblatt Atemschutzüberwachung“ (Anlage 5 zur THW-DV 7), PDF DIN A4 quer mit
   3 Trupps je Seite; optionale Zusatzangaben (Lage, Skizze je Bogen; Auftrag, Gefahrstoffe, Geräteart je Trupp);
   Erinnerung nach den Minuten im Spaltenkopf (10/20/30 nach Anschließen) – keine eigenen Rechenregeln erfinden;
