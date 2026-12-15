@@ -28,6 +28,8 @@ Die ausführliche Bedienungsanleitung steht in der App unter **„Anleitung“**
 - **Übergabe an das Einsatztagebuch** (`tz-app-einsatztagebuch`): „→ An ETB übergeben“ bereitet im ETB einen Eintrag mit der
   PDF als Anlage vor – in einem bereits geöffneten ETB-Tab (über `bruecke.html` des ETB und BroadcastChannel), sonst in einem
   neuen Tab; auf anderen Geräten die PDF im ETB über „⛑ Atemschutz übernehmen“ einlesen.
+- **Verbindung zu einem anderen Gerät**: „⇆ Mit ETB verbinden“ koppelt die App über einen 6-stelligen Code mit dem Einsatztagebuch
+  auf einem anderen PC (WebRTC über PeerJS, Internet nötig). „→ An ETB übergeben“ geht dann in dessen Posteingang.
 - Helles/dunkles Layout, offline-fähig (PWA), Sicherung aller Überwachungen als Datei.
 
 ## Aufbau
@@ -48,6 +50,7 @@ In den Repository-Einstellungen muss unter *Settings → Pages → Source* „Gi
 | `src/pdfdaten.ts` | Daten in der PDF einbetten/auslesen (gleichlautend in Meldung und ETB) |
 | `src/codec.ts` | Link/QR-Kodierung, Datei |
 | `src/etb.ts` | Übergabe an das Einsatztagebuch (postMessage, Brücke zu offenen ETB-Tabs) |
+| `src/kopplung.ts`, `src/geraete.ts` | Verbindung zum Einsatztagebuch auf einem anderen Gerät (PeerJS/WebRTC) |
 | `src/fernscanner.ts` | Handy als QR-Scanner für den PC (PeerJS/WebRTC) |
 | `src/qr.ts`, `src/qrleser.ts` | QR-Code erzeugen und lesen |
 | `src/unterschrift.ts`, `src/thema.ts`, `src/zeit.ts` | Zeichenfeld (Unterschrift, Skizze), hell/dunkel, Zeitformate |

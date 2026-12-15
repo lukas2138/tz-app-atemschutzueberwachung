@@ -274,7 +274,29 @@
         Lässt der Browser kein neues Fenster zu (Pop-up-Sperre) oder antwortet das ETB nicht, die PDF speichern
         und im Einsatztagebuch über „⛑ Atemschutz übernehmen“ einlesen. Offene Tabs werden nur gefunden, wenn das Einsatztagebuch
         unter seiner Adresse <code>einsatztagebuch.tz-lehrte.de</code> im selben Browser läuft.</p>
-      <h3>Auf einem anderen Gerät</h3>
+      <h3 id="anderes-geraet">Auf einem anderen Gerät: „⇆ Mit ETB verbinden“</h3>
+      <p>Läuft das Einsatztagebuch auf einem anderen PC, werden beide Apps einmal mit einem kurzen Code verbunden. Danach geht
+        die Überwachung mit „→ An ETB übergeben“ direkt dorthin. Beide Geräte brauchen Internet.</p>
+      <ol>
+        <li>Im Einsatztagebuch auf dem anderen Gerät <strong>„⇆ Geräte verbinden“</strong> tippen (auf dem Handy unter ☰). Dort erscheint ein
+          Code mit 6 Zeichen, z. B. <code>K7M-4PX</code>. Er gilt 10 Minuten und für eine Verbindung.</li>
+        <li>Hier <strong>„⇆ Mit ETB verbinden“</strong> tippen, den Code und einen Namen für dieses Gerät eingeben
+          (z. B. „PC Funk“) und <strong>„Verbinden“</strong> tippen.</li>
+        <li>Im Einsatztagebuch <strong>„Zulassen“</strong> tippen. Der Knopf hier heißt dann <strong>„⇆ ETB verbunden“</strong>.</li>
+        <li><strong>„→ An ETB übergeben“</strong> legt die Überwachung jetzt in den <strong>Posteingang</strong> des anderen
+          Einsatztagebuchs. Die App meldet, wenn sie dort angekommen ist. Eingetragen wird dort von Hand.</li>
+      </ol>
+      <ul>
+        <li>Der Code ist nur einmal nötig. Danach verbindet sich die App von selbst wieder, auch nach dem Neuladen, solange das
+          Einsatztagebuch auf dem anderen Gerät geöffnet ist.</li>
+        <li>Steht dort <strong>„⇆ ETB nicht erreichbar“</strong>, wurde nichts übergeben. Über den Knopf öffnet sich ein Fenster mit dem
+          Grund, <strong>„Erneut versuchen“</strong>, <strong>„Auf diesem Gerät übergeben“</strong> (wie oben beschrieben) und
+          <strong>„Verbindung trennen“</strong>. <strong>„Schließen“</strong> ändert nichts an der Verbindung.</li>
+        <li>Jede TZ-App wird einzeln verbunden, auch wenn mehrere auf demselben Gerät laufen.</li>
+      </ul>
+      <p class="hinweis">Für den Verbindungsaufbau wird der öffentliche Dienst PeerJS verwendet. Die Inhalte gehen verschlüsselt von Gerät zu
+        Gerät, im selben WLAN in der Regel direkt, sonst über einen Relais-Server.</p>
+      <h3>Auf einem anderen Gerät ohne Verbindung</h3>
       <p>Die PDF weiterschicken (<a href="#pdf">„↗ PDF teilen …“</a>). Im Einsatztagebuch beim neuen Eintrag
         <strong>„⛑ Atemschutz übernehmen“</strong> tippen und die PDF wählen.</p>
     </section>
@@ -307,7 +329,7 @@
     <section class="karte" id="wichtig">
       <h2>13. Wichtig zu wissen</h2>
       <ul>
-        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Werden die Browserdaten gelöscht oder wird im
+        <li>Die Daten liegen <strong>nur im Browser dieses Geräts</strong>. Ausnahme: was an ein verbundenes Einsatztagebuch übergeben wird. Werden die Browserdaten gelöscht oder wird im
           privaten Modus gearbeitet, sind sie weg. Deshalb abgeschlossene Überwachungen als PDF sichern.</li>
         <li>Uhrzeiten und Erinnerungen kommen von der Uhr des Geräts – sie sollte richtig gehen.</li>
         <li>Die Erinnerung richtet sich nach den Minuten im Spaltenkopf der Vorlage (10/20/30 nach Anschließen). Rückzugsdruck

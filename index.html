@@ -98,6 +98,7 @@
         <button class="knopf" id="btn-pdf-teilen" hidden>↗ PDF teilen …</button>
         <button class="knopf" id="btn-teilen">▦ Link &amp; QR-Code</button>
         <button class="knopf" id="btn-etb">→ An ETB übergeben</button>
+        <button class="knopf" id="btn-verbinden">⇆ <span id="btn-verbinden-text">Mit ETB verbinden</span></button>
         <span class="trenner"></span>
         <button class="knopf gefahr" id="btn-loeschen">Vom Gerät löschen</button>
       </section>
@@ -170,6 +171,37 @@
       <button class="knopf" id="btn-link-teilen" hidden>Link teilen …</button>
       <button class="knopf" id="btn-qr-png">QR-Code als PNG</button>
       <button class="knopf" id="btn-qr-pdf">QR-Codes als PDF</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-verbinden" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Mit ETB verbinden</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <form id="kv-form" class="koppel-form">
+      <div id="kv-neu" class="koppel-form">
+        <p class="hinweis">Im Einsatztagebuch auf dem anderen Gerät „⇆ Geräte verbinden“ tippen (auf dem Handy unter ☰) und den dort angezeigten Code hier eingeben. Beide Geräte brauchen Internet.</p>
+        <label class="feld">Code
+          <input id="kv-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="K7M-4PX">
+        </label>
+        <label class="feld">Name dieses Geräts (steht dann im Einsatztagebuch)
+          <input id="kv-name" autocomplete="off" maxlength="40" placeholder="z. B. PC Funk">
+        </label>
+        <button class="knopf primaer" id="kv-ok" type="submit">Verbinden</button>
+      </div>
+    </form>
+    <div id="kv-da" hidden>
+      <p>Gekoppelt mit dem <strong>Einsatztagebuch<span id="kv-einsatz"></span></strong> auf einem anderen Gerät. Dort heißt dieses Gerät „<span id="kv-geraet"></span>“.</p>
+    </div>
+    <p class="qrl-status" id="kv-status" role="status"></p>
+    <div class="aktionen" id="kv-aktionen">
+      <button class="knopf" id="kv-erneut" hidden>Erneut versuchen</button>
+      <button class="knopf" id="kv-lokal">Auf diesem Gerät übergeben</button>
+      <button class="knopf gefahr" id="kv-trennen">Verbindung trennen</button>
+    </div>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="kv-schliessen">Schließen</button>
     </div>
   </dialog>
 

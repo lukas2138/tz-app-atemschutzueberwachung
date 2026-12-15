@@ -345,3 +345,25 @@ details.zusatz[open] summary { margin-bottom: .5rem; }
   .trupp { border-left-width: 6px; }
 }
 .trupp input:disabled::placeholder, .trupp textarea:disabled::placeholder, .feld input:disabled::placeholder, .feld textarea:disabled::placeholder { color: transparent; }
+
+/* Geräte verbinden – gleichlautend in den TZ-Apps mit Verbindung zum Einsatztagebuch */
+.koppel-code { display: grid; gap: .4rem; justify-items: center; border: 1px solid var(--linie); border-radius: var(--radius); padding: .8rem; }
+.koppel-code output { font: 700 2.2rem ui-monospace, 'SFMono-Regular', Menlo, monospace; letter-spacing: .08em; color: var(--link); white-space: nowrap; user-select: all; }
+.koppel-code small { color: var(--grau); min-height: 1.2em; }
+.koppel-anfrage { border: 2px solid var(--link); border-radius: var(--radius); background: var(--akzent-flaeche); padding: .8rem; display: grid; gap: .6rem; }
+.koppel-anfrage p { margin: 0; overflow-wrap: anywhere; }
+.dialog-zwischen { font-size: .9rem; margin: 0; }
+.geraete-liste, .post-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.geraete-liste li, .post-liste li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; border: 1px solid var(--linie); border-radius: var(--radius); padding: .45rem .6rem; }
+.geraete-liste li.an { border-left: 4px solid var(--ok-text); }
+.geraete-liste li > span, .post-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.geraete-liste small, .post-text small { color: var(--grau); font-size: .78rem; }
+.post-liste li { border-left: 4px solid var(--link); }
+#btn-geraete.verbunden, #btn-verbinden.verbunden { border-color: var(--ok-text); color: var(--ok-text); }
+#btn-verbinden.gestoert { border-color: var(--gelb-text); color: var(--gelb-text); }
+#kv-code { font: 700 1.6rem ui-monospace, 'SFMono-Regular', Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+#kv-code::placeholder { opacity: .35; }
+.koppel-form { display: grid; gap: .7rem; margin: 0; }
+.koppel-form .hinweis { margin: 0; }
+.koppel-form .knopf { justify-self: start; }
+#kv-da p { margin: 0; overflow-wrap: anywhere; }

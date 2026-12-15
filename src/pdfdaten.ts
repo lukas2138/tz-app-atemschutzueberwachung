@@ -1,9 +1,9 @@
-// Daten in einer PDF: Die PDFs der TZ-Apps „Meldung“ und „Atemschutzüberwachung“ tragen ihre Daten zusätzlich als
-// eingebettete Datei („tz-meldung.json“ bzw. „tz-atemschutz.json“). So ist die PDF zugleich Ausdruck und Datenträger:
+// Daten in einer PDF: Die PDFs der TZ-Apps „Meldung“, „Atemschutzüberwachung“ und „Abstützungen“ tragen ihre Daten zusätzlich
+// als eingebettete Datei („tz-meldung.json“, „tz-atemschutz.json“ bzw. „tz-abstuetzung.json“). So ist die PDF zugleich Ausdruck und Datenträger:
 // Sie lässt sich in der jeweiligen App wieder einlesen und in der App „Einsatztagebuch“ als Eintrag übernehmen.
 //
-// Diese Datei gibt es gleichlautend in tz-app-meldung, tz-app-atemschutzueberwachung und tz-app-einsatztagebuch –
-// Änderungen in allen dreien pflegen.
+// Diese Datei gibt es gleichlautend in tz-app-meldung, tz-app-atemschutzueberwachung, tz-app-abstuetzen und
+// tz-app-einsatztagebuch – Änderungen in allen vieren pflegen.
 
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRawStream, PDFString, decodePDFRawStream } from 'pdf-lib';
 
@@ -11,10 +11,13 @@ import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFRawStream, PD
 export const PDF_DATEN_NAME = 'tz-meldung.json';
 /** Eingebettete Datei der App „Atemschutzüberwachung“ (Format „tz-atemschutz“) */
 export const PDF_DATEN_ATEMSCHUTZ = 'tz-atemschutz.json';
+/** Eingebettete Datei der App „Abstützungen“ (Format „tz-abstuetzung“) */
+export const PDF_DATEN_ABSTUETZUNG = 'tz-abstuetzung.json';
 
 const BESCHREIBUNG: Record<string, string> = {
   [PDF_DATEN_NAME]: 'Meldungsdaten (TZ-App Meldung)',
   [PDF_DATEN_ATEMSCHUTZ]: 'Daten der Atemschutzüberwachung (TZ-App Atemschutzüberwachung)',
+  [PDF_DATEN_ABSTUETZUNG]: 'Eckdaten der Abstützung (TZ-App Abstützungen)',
 };
 
 /** Bettet den Text (JSON) als Datei `name` in die PDF ein. */
