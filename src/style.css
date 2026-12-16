@@ -367,3 +367,10 @@ details.zusatz[open] summary { margin-bottom: .5rem; }
 .koppel-form .hinweis { margin: 0; }
 .koppel-form .knopf { justify-self: start; }
 #kv-da p { margin: 0; overflow-wrap: anywhere; }
+.koppel-schritt { display: grid; gap: .6rem; border: 1px solid var(--linie); border-radius: var(--radius); padding: .7rem; }
+.koppel-schritt[hidden] { display: none; }
+.koppel-schritt p { margin: 0; overflow-wrap: anywhere; }
+.koppel-schritt > .knopf { justify-self: center; }
+.koppel-schritt .qr { width: min(300px, 72vw); }
+.koppel-frist { text-align: center; color: var(--grau); font-size: .85rem; }
+#of-text { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }

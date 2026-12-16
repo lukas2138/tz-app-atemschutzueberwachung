@@ -12,6 +12,8 @@
 //      App → ETB: hallo      ETB → App: frage      App → ETB: beweis      ETB → App: bereit
 // 3. Übergeben: App → ETB: dokument { pdf }      ETB → App: quittung
 //
+// Ohne Internet übernimmt offline.ts den Aufbau; Schritt 1 und 2 entfallen, ab „bereit“ ist der Ablauf gleich.
+//
 // Der Vermittlungsdienst (PeerJS) dient dem Verbindungsaufbau. Die Inhalte laufen über einen verschlüsselten
 // WebRTC-Datenkanal – im selben WLAN in der Regel direkt, sonst verschlüsselt über einen Relais-Server.
 // PeerJS wird erst bei Bedarf geladen.
@@ -27,6 +29,15 @@ export const APP_NAME: Readonly<Record<QuelleApp, string>> = {
   abstuetzung: 'Abstützungen',
 };
 export const istQuelle = (v: unknown): v is QuelleApp => typeof v === 'string' && Object.hasOwn(APP_NAME, v);
+
+/** Verbindung zum anderen Gerät – über das Internet (PeerJS) oder ohne (offline.ts) */
+export interface Leitung {
+  readonly open: boolean;
+  send(d: Record<string, unknown>): unknown;
+  close(): void;
+  on(art: 'data', f: (d: unknown) => void): unknown;
+  on(art: 'close', f: () => void): unknown;
+}
 
 /** höchste Größe einer übergebenen PDF (wie bei Anlagen im ETB) */
 export const MAX_PDF = 25 * 1024 * 1024;
@@ -251,7 +262,9 @@ export class EtbEmpfang {
   private laeuft = false;
   private pause = 0;
   private uhr: ReturnType<typeof setTimeout> | undefined;
-  private readonly offen = new Map<DataConnection, string>();
+  private readonly offen = new Map<Leitung, string>();
+  /** ohne Internet gekoppelt (offline.ts) – unabhängig vom Vermittlungsdienst */
+  private readonly direkt = new Map<Leitung, Geraet>();
   /** beim Vermittlungsdienst angemeldet */
   erreichbar = false;
 
@@ -284,7 +297,23 @@ export class EtbEmpfang {
   }
 
   verbunden(id: string): boolean {
-    return [...this.offen.values()].includes(id);
+    return [...this.offen.values()].includes(id) || this.ohneInternet.some((g) => g.id === id);
+  }
+
+  /** Geräte, die gerade ohne Internet gekoppelt sind */
+  get ohneInternet(): Geraet[] {
+    return [...this.direkt.values()];
+  }
+
+  /** Nimmt eine ohne Internet aufgebaute Verbindung an. Ausgewiesen hat sich das Gerät durch den eingelesenen Code. */
+  direktAnnehmen(c: Leitung, g: Geraet): void {
+    this.direkt.set(c, g);
+    c.on('close', () => {
+      if (this.direkt.delete(c)) this.o.geaendert();
+    });
+    c.on('data', (roh) => void this.bedienen(c, g, satz(roh)).catch(() => c.close()));
+    void c.send({ art: 'bereit', einsatz: this.o.einsatz() });
+    this.o.geaendert();
   }
 
   /** Gerät wurde aus der Liste entfernt */
@@ -294,6 +323,12 @@ export class EtbEmpfang {
       void c.send({ art: 'unbekannt' });
       setTimeout(() => c.close(), 500);
       this.offen.delete(c);
+    }
+    for (const [c, g] of this.direkt) {
+      if (g.id !== id) continue;
+      this.direkt.delete(c);
+      void c.send({ art: 'unbekannt' });
+      setTimeout(() => c.close(), 500);
     }
     this.o.geaendert();
   }
@@ -388,25 +423,29 @@ export class EtbEmpfang {
           return;
         }
         // ab hier nur geprüfte Verbindungen
-        if (!g || !this.offen.has(c)) return;
-        if (d.art === 'ping') void c.send({ art: 'pong', einsatz: this.o.einsatz() });
-        if (d.art === 'dokument') {
-          const id = text(d.id, 64);
-          let ok = true;
-          let antwort: string;
-          try {
-            const pdf = pdfBytes(d.pdf);
-            if (!pdf || !pdf.length) throw new Error('Die Übertragung ist unvollständig. Bitte noch einmal übergeben.');
-            if (pdf.length > MAX_PDF) throw new Error('Die PDF ist größer als 25 MB.');
-            antwort = await this.o.dokument({ id, app: g.app, pdf }, g);
-          } catch (e) {
-            ok = false;
-            antwort = e instanceof Error ? e.message : String(e);
-          }
-          if (c.open) void c.send({ art: 'quittung', id, ok, text: antwort });
-        }
+        if (g && this.offen.has(c)) await this.bedienen(c, g, d);
       })().catch(() => c.close());
     });
+  }
+
+  /** Nachrichten eines Geräts, das sich ausgewiesen hat */
+  private async bedienen(c: Leitung, g: Geraet, d: Record<string, unknown>): Promise<void> {
+    if (d.art === 'ping') void c.send({ art: 'pong', einsatz: this.o.einsatz() });
+    if (d.art === 'dokument') {
+      const id = text(d.id, 64);
+      let ok = true;
+      let antwort: string;
+      try {
+        const pdf = pdfBytes(d.pdf);
+        if (!pdf || !pdf.length) throw new Error('Die Übertragung ist unvollständig. Bitte noch einmal übergeben.');
+        if (pdf.length > MAX_PDF) throw new Error('Die PDF ist größer als 25 MB.');
+        antwort = await this.o.dokument({ id, app: g.app, pdf }, g);
+      } catch (e) {
+        ok = false;
+        antwort = e instanceof Error ? e.message : String(e);
+      }
+      if (c.open) void c.send({ art: 'quittung', id, ok, text: antwort });
+    }
   }
 }
 
@@ -481,7 +520,9 @@ export class EtbVerbindung {
   /** Grund, wenn nicht verbunden */
   grund = '';
   private peer: Peer | null = null;
-  private conn: DataConnection | null = null;
+  private conn: Leitung | null = null;
+  /** ohne Internet gekoppelt: gilt, bis die Verbindung abreißt oder die App neu geladen wird */
+  readonly ohneInternet: boolean;
   private aus = false;
   private lauf: Promise<boolean> | null = null;
   private pause = 0;
@@ -493,15 +534,35 @@ export class EtbVerbindung {
   constructor(
     private readonly k: Kopplung,
     private readonly geaendert: () => void,
-    private readonly fabrik: PeerFabrik = peerStandard
+    private readonly fabrik: PeerFabrik = peerStandard,
+    direkt?: Leitung
   ) {
     this.einsatz = k.einsatz;
+    this.ohneInternet = !!direkt;
+    if (!direkt) return;
+    this.stand = 'verbinde';
+    const schluss = (grund: string, unbekannt = false): void => {
+      if (this.conn === direkt || this.stand === 'verbinde') this.getrennt(grund, unbekannt);
+    };
+    this.conn = direkt;
+    direkt.on('close', () => schluss('Die Verbindung ohne Internet ist abgebrochen. Bitte neu koppeln.'));
+    direkt.on('data', (roh) => {
+      const d = satz(roh);
+      if (d.art === 'unbekannt') schluss('Dieses Gerät wurde im Einsatztagebuch entfernt. Bitte neu koppeln.', true);
+      else if (this.conn === direkt) this.nachricht(d, direkt, schluss);
+    });
+  }
+
+  /** Verbindung, die ohne Internet aufgebaut wurde (offline.ts) */
+  static direkt(leitung: Leitung, name: string, geaendert: () => void): EtbVerbindung {
+    return new EtbVerbindung({ etb: '', id: '', schluessel: '', name, einsatz: '' }, geaendert, peerStandard, leitung);
   }
 
   /** Verbindet sofort (oder wartet auf den laufenden Versuch); true = verbunden. */
   verbinden(): Promise<boolean> {
     if (this.aus) return Promise.resolve(false);
     if (this.stand === 'verbunden') return Promise.resolve(true);
+    if (this.ohneInternet) return Promise.resolve(false);
     clearTimeout(this.wieder);
     this.lauf ??= this.versuch().finally(() => (this.lauf = null));
     return this.lauf;
@@ -522,9 +583,11 @@ export class EtbVerbindung {
   private abbau(grund: string): void {
     clearInterval(this.ping);
     const p = this.peer;
+    const c = this.conn;
     this.peer = null;
     this.conn = null;
     p?.destroy();
+    if (this.ohneInternet) c?.close();
     for (const a of this.offen.values()) a.fehler(new Error(`${grund} Bitte im Einsatztagebuch nachsehen, ob die Übergabe im Posteingang angekommen ist.`));
     this.offen.clear();
   }
@@ -533,7 +596,7 @@ export class EtbVerbindung {
     this.abbau(grund);
     if (this.aus) return;
     this.setze(unbekannt ? 'unbekannt' : 'getrennt', grund);
-    if (unbekannt) return;
+    if (unbekannt || this.ohneInternet) return;
     this.pause = Math.min(this.pause ? this.pause * 2 : 3000, 60000);
     clearTimeout(this.wieder);
     this.wieder = setTimeout(() => void this.verbinden(), this.pause);
@@ -585,32 +648,38 @@ export class EtbVerbindung {
             return;
           }
           if (!bewiesen || this.peer !== peer) return;
-          if (d.art === 'bereit') {
-            clearTimeout(frist);
-            this.conn = c;
-            this.pause = 0;
-            this.pingSeit = 0;
-            this.einsatz = text(d.einsatz, 200);
-            this.ping = setInterval(() => this.pingen(schluss), PING_MS);
-            this.setze('verbunden');
-            fertig(true);
-          }
-          if (d.art === 'pong') {
-            this.pingSeit = 0;
-            const e = text(d.einsatz, 200);
-            if (e !== this.einsatz) {
-              this.einsatz = e;
-              this.geaendert();
-            }
-          }
-          if (d.art === 'quittung') {
-            const id = text(d.id, 64);
-            this.offen.get(id)?.ok({ ok: d.ok === true, text: text(d.text, 600) });
-            this.offen.delete(id);
-          }
+          this.nachricht(d, c, schluss);
+          if (d.art !== 'bereit') return;
+          clearTimeout(frist);
+          fertig(true);
         })().catch((e: unknown) => schluss(fehlerText(e)));
       });
     });
+  }
+
+  /** Nachrichten des ETB, nachdem beide Seiten sich ausgewiesen haben */
+  private nachricht(d: Record<string, unknown>, c: Leitung, schluss: (grund: string) => void): void {
+    if (d.art === 'bereit') {
+      this.conn = c;
+      this.pause = 0;
+      this.pingSeit = 0;
+      this.einsatz = text(d.einsatz, 200);
+      this.ping = setInterval(() => this.pingen(schluss), PING_MS);
+      this.setze('verbunden');
+    }
+    if (d.art === 'pong') {
+      this.pingSeit = 0;
+      const e = text(d.einsatz, 200);
+      if (e !== this.einsatz) {
+        this.einsatz = e;
+        this.geaendert();
+      }
+    }
+    if (d.art === 'quittung') {
+      const id = text(d.id, 64);
+      this.offen.get(id)?.ok({ ok: d.ok === true, text: text(d.text, 600) });
+      this.offen.delete(id);
+    }
   }
 
   private pingen(schluss: (grund: string) => void): void {
@@ -620,7 +689,8 @@ export class EtbVerbindung {
       return;
     }
     if (this.pingSeit) {
-      if (Date.now() - this.pingSeit > PONG_FRIST_MS) schluss('Das Einsatztagebuch antwortet nicht mehr.');
+      // Ohne Internet meldet die Leitung selbst, wenn sie endgültig abreißt; eine kurze WLAN-Störung soll nicht trennen
+      if (!this.ohneInternet && Date.now() - this.pingSeit > PONG_FRIST_MS) schluss('Das Einsatztagebuch antwortet nicht mehr.');
       return;
     }
     this.pingSeit = Date.now();

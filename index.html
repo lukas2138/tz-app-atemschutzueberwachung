@@ -174,6 +174,39 @@
     </div>
   </dialog>
 
+  <dialog id="dlg-offline" class="dialog dialog-schmal">
+    <form method="dialog" class="dialog-kopf">
+      <h2>Ohne Internet koppeln</h2>
+      <button class="knopf-flach" value="abbruch" aria-label="Schließen">✕</button>
+    </form>
+    <p class="hinweis">Beide Geräte müssen im selben WLAN sein. Diese App geöffnet lassen und nicht neu laden, bis die Verbindung steht.</p>
+    <section class="koppel-schritt">
+      <h3 class="dialog-zwischen">1. Diesen Code im Einsatztagebuch einlesen</h3>
+      <p class="hinweis">Dort „⇆ Geräte verbinden“ und dann „Ohne Internet koppeln“ tippen.</p>
+      <div class="qr qr-klein" id="of-qr"></div>
+      <button class="knopf" id="of-speichern">⤓ Als Datei speichern</button>
+    </section>
+    <section class="koppel-schritt">
+      <h3 class="dialog-zwischen">2. Antwort des Einsatztagebuchs einlesen</h3>
+      <div class="kamera" id="of-kamera" hidden>
+        <video id="of-video" playsinline muted></video>
+        <div class="kamera-rahmen"></div>
+      </div>
+      <div class="aktionen">
+        <button class="knopf" id="of-kamera-btn">📷 Kamera starten</button>
+        <label class="knopf">🗎 Datei oder Bild wählen<input type="file" id="of-datei" accept=".txt,text/plain,image/*" hidden></label>
+      </div>
+      <label class="feld">Handscanner: hier hineintippen und scannen
+        <input id="of-text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <p class="qrl-status" id="of-status" role="status"></p>
+    </section>
+    <div class="aktionen dialog-fuss">
+      <button class="knopf" id="of-neu">Neu beginnen</button>
+      <button class="knopf" id="of-schliessen">Schließen</button>
+    </div>
+  </dialog>
+
   <dialog id="dlg-verbinden" class="dialog dialog-schmal">
     <form method="dialog" class="dialog-kopf">
       <h2>Mit ETB verbinden</h2>
@@ -195,6 +228,9 @@
       <p>Gekoppelt mit dem <strong>Einsatztagebuch<span id="kv-einsatz"></span></strong> auf einem anderen Gerät. Dort heißt dieses Gerät „<span id="kv-geraet"></span>“.</p>
     </div>
     <p class="qrl-status" id="kv-status" role="status"></p>
+    <div class="aktionen">
+      <button class="knopf" id="kv-offline">Ohne Internet koppeln</button>
+    </div>
     <div class="aktionen" id="kv-aktionen">
       <button class="knopf" id="kv-erneut" hidden>Erneut versuchen</button>
       <button class="knopf" id="kv-lokal">Auf diesem Gerät übergeben</button>

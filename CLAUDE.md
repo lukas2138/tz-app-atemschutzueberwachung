@@ -32,3 +32,7 @@ Ausnahme: rein interne Änderungen ohne sichtbare Auswirkung (Refactoring, Tests
   tz-app-einsatztagebuch, tz-app-meldung, tz-app-einsatzauftrag, tz-app-atemschutzueberwachung und tz-app-abstuetzen, samt
   `test/kopplung.test.ts`) und `src/geraete.ts` (Bedienung, gleichlautend in den vier sendenden Apps). Änderungen überall
   nachziehen, sonst verstehen sich die Apps nicht mehr. `VITE_PEER_SERVER` muss in allen Apps gleich sein.
+- Kopplung ohne Internet (Issue #4): `src/offline.ts` (Code und Leitung), `src/codeaustausch.ts` (QR-Code, Datei, Kamera, Handscanner),
+  `src/qrleser.ts` und `test/offline.test.ts`, ebenfalls gleichlautend in allen fünf Apps. Ändert sich der Aufbau des Codes, die Ziffer im
+  Kennzeichen (`TKA1`/`TKB1`) erhöhen. `public/sw.js` ist bis auf den Namen des Zwischenspeichers in allen fünf gleich; was die
+  Übergabe braucht, muss ohne Netz verfügbar sein (nicht erst bei Bedarf laden).

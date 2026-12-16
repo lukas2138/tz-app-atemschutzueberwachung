@@ -187,4 +187,26 @@ describe('Koppeln und übergeben', () => {
     expect(v.stand).toBe('unbekannt');
     await expect(v.senden(new Uint8Array([1]))).rejects.toThrow('Keine Verbindung');
   });
+
+  it('übergibt auch über eine ohne Internet aufgebaute Leitung', async () => {
+    const a = new Leitung();
+    const b = new Leitung();
+    [a.gegen, b.gegen] = [b, a];
+    const e = etb([]);
+    const v = EtbVerbindung.direkt(a as never, 'PC Bau', () => undefined);
+    aufraeumen.push(() => v.beenden());
+    e.direktAnnehmen(b as never, { id: 'x', name: 'PC Bau', app: 'abstuetzung', schluessel: '', seit: '' });
+    await kurz();
+    expect(v.stand).toBe('verbunden');
+    expect(e.verbunden('x')).toBe(true);
+    expect(await v.senden(new Uint8Array([1]))).toEqual({ ok: true, text: 'liegt im Posteingang' });
+    // Abmelden beim Vermittlungsdienst berührt diese Verbindung nicht
+    e.stop();
+    expect(e.verbunden('x')).toBe(true);
+    b.close();
+    await kurz();
+    expect(v.stand).toBe('getrennt');
+    expect(await v.verbinden()).toBe(false);
+    expect(e.verbunden('x')).toBe(false);
+  });
 });

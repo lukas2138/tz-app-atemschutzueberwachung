@@ -276,7 +276,7 @@
         unter seiner Adresse <code>einsatztagebuch.tz-lehrte.de</code> im selben Browser läuft.</p>
       <h3 id="anderes-geraet">Auf einem anderen Gerät: „⇆ Mit ETB verbinden“</h3>
       <p>Läuft das Einsatztagebuch auf einem anderen PC, werden beide Apps einmal mit einem kurzen Code verbunden. Danach geht
-        die Überwachung mit „→ An ETB übergeben“ direkt dorthin. Beide Geräte brauchen Internet.</p>
+        die Überwachung mit „→ An ETB übergeben“ direkt dorthin. Beide Geräte brauchen Internet; ohne Internet siehe <a href="#ohne-internet">unten</a>.</p>
       <ol>
         <li>Im Einsatztagebuch auf dem anderen Gerät <strong>„⇆ Geräte verbinden“</strong> tippen (auf dem Handy unter ☰). Dort erscheint ein
           Code mit 6 Zeichen, z. B. <code>K7M-4PX</code>. Er gilt 10 Minuten und für eine Verbindung.</li>
@@ -296,6 +296,32 @@
       </ul>
       <p class="hinweis">Für den Verbindungsaufbau wird der öffentliche Dienst PeerJS verwendet. Die Inhalte gehen verschlüsselt von Gerät zu
         Gerät, im selben WLAN in der Regel direkt, sonst über einen Relais-Server.</p>
+      <h3 id="ohne-internet">Kein Internet: „Ohne Internet koppeln“</h3>
+      <p>Sind beide Geräte im selben WLAN, geht es auch ohne Internet. Statt des kurzen Codes wird dann auf jedem Gerät einmal ein
+        QR-Code oder eine Datei des anderen eingelesen.</p>
+      <ol>
+        <li>Hier „⇆ Mit ETB verbinden“ tippen, einen Namen für dieses Gerät eingeben und <strong>„Ohne Internet koppeln“</strong> tippen. Es
+          erscheint ein QR-Code; <strong>„⤓ Als Datei speichern“</strong> legt denselben Code als Datei ab, z. B. auf einen USB-Stick.
+          Die App ab jetzt geöffnet lassen.</li>
+        <li>Im Einsatztagebuch „⇆ Geräte verbinden“ und „Ohne Internet koppeln“ tippen und den Code dort einlesen. Es zeigt eine
+          <strong>Antwort</strong>, ebenfalls als QR-Code und Datei.</li>
+        <li>Die Antwort hier bei Schritt 2 einlesen, innerhalb von 10 Minuten. Danach steht die Verbindung, und „→ An ETB übergeben“ legt
+          die Überwachung in den Posteingang.</li>
+      </ol>
+      <p>Einlesen geht auf drei Wegen:</p>
+      <ul>
+        <li><strong>„📷 Kamera starten“</strong> und den QR-Code vor die Kamera halten (<strong>„■ Kamera stoppen“</strong> beendet sie). Ein
+          Smartphone am USB-Kabel geht auch, wenn der PC es als Kamera erkennt.</li>
+        <li><strong>„🗎 Datei oder Bild wählen“</strong>: die Kopplungsdatei, z. B. vom USB-Stick, oder ein Foto des QR-Codes.</li>
+        <li><strong>Handscanner</strong> für QR-Codes: in das Feld tippen und scannen.</li>
+      </ul>
+      <ul>
+        <li>Die Verbindung gilt, bis eine der beiden Apps neu geladen oder geschlossen wird. Danach neu koppeln. Der Browser fragt deshalb
+          vor dem Neuladen nach.</li>
+        <li>Das WLAN muss Verbindungen zwischen Geräten erlauben; Gastnetze sperren sie oft.</li>
+        <li>Beide Apps müssen vorher einmal mit Internet geöffnet worden sein, damit sie ohne Internet starten.</li>
+        <li><strong>„Neu beginnen“</strong> erzeugt einen neuen Code; der alte gilt dann nicht mehr.</li>
+      </ul>
       <h3>Auf einem anderen Gerät ohne Verbindung</h3>
       <p>Die PDF weiterschicken (<a href="#pdf">„↗ PDF teilen …“</a>). Im Einsatztagebuch beim neuen Eintrag
         <strong>„⛑ Atemschutz übernehmen“</strong> tippen und die PDF wählen.</p>
